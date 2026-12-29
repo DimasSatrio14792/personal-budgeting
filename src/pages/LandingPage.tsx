@@ -388,33 +388,30 @@ export function LandingPage({
                 </div>
 
                 {/* Centered Peeking Horizontal Card Deck inside Hero */}
-                <div className="relative flex items-center justify-center min-h-[172px] overflow-hidden pt-1">
+                <div className="relative flex items-center justify-center h-[182px] overflow-hidden pt-1">
                   {PREVIEW_CARDS.map((card, idx) => {
                     const offset = idx - previewCardIdx;
-                    if (Math.abs(offset) > 1) return null;
+                    const absOffset = Math.abs(offset);
                     const isCenter = offset === 0;
                     return (
                       <motion.div
                         key={card.key}
-                        drag={isCenter ? 'x' : false}
-                        dragConstraints={{ left: 0, right: 0 }}
-                        onDragEnd={(_, info) => {
-                          if (info.offset.x < -40) setPreviewCardIdx((p) => Math.min(PREVIEW_CARDS.length - 1, p + 1));
-                          if (info.offset.x > 40) setPreviewCardIdx((p) => Math.max(0, p - 1));
-                        }}
+                        initial={false}
                         animate={{
-                          x: offset === 0 ? '0%' : offset === -1 ? '-28%' : '28%',
-                          scale: isCenter ? 1 : 0.88,
-                          opacity: isCenter ? 1 : 0.86,
+                          x: `${offset * 28}%`,
+                          scale: isCenter ? 1 : absOffset === 1 ? 0.88 : 0.78,
+                          opacity: isCenter ? 1 : absOffset === 1 ? 0.86 : 0,
                         }}
-                        transition={{ type: 'spring', stiffness: 340, damping: 28 }}
-                        style={{ zIndex: isCenter ? 20 : 10 }}
+                        transition={{ type: 'spring', stiffness: 260, damping: 28, mass: 0.9 }}
+                        style={{
+                          zIndex: isCenter ? 20 : absOffset === 1 ? 10 : 1,
+                          pointerEvents: absOffset <= 1 ? 'auto' : 'none',
+                          willChange: 'transform, opacity',
+                        }}
                         onClick={() => setPreviewCardIdx(idx)}
-                        className={`${
-                          isCenter ? 'relative cursor-grab active:cursor-grabbing' : 'absolute cursor-pointer'
-                        } w-full max-w-[295px] rounded-[22px] p-4.5 text-white bg-gradient-to-br ${
+                        className={`absolute w-full max-w-[295px] rounded-[22px] p-4.5 text-white bg-gradient-to-br ${
                           isNoir ? card.noirGradient : card.gradient
-                        } backdrop-blur-xl shadow-xl border border-white/30 select-none`}
+                        } backdrop-blur-xl shadow-xl border border-white/30 select-none cursor-pointer`}
                       >
                         <div className="flex items-center justify-between">
                           <span className="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-semibold">

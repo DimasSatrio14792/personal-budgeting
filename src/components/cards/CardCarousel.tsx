@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { StockHolding, ThemeMode, WalletCard } from '../../types';
@@ -38,18 +38,11 @@ export function CardCarousel({
 }: CardCarouselProps) {
   const totalSlides = wallets.length + 1;
   const [activeIndex, setActiveIndex] = useState(0);
+  const pointerStartX = useRef<number | null>(null);
 
   const goToIndex = (nextIdx: number) => {
     const clamped = Math.max(0, Math.min(totalSlides - 1, nextIdx));
     setActiveIndex(clamped);
-  };
-
-  const handleDragEnd = (_: any, info: { offset: { x: number }; velocity: { x: number } }) => {
-    if (info.offset.x < -55 || info.velocity.x < -300) {
-      goToIndex(activeIndex + 1);
-    } else if (info.offset.x > 55 || info.velocity.x > 300) {
-      goToIndex(activeIndex - 1);
-    }
   };
 
   const slides: Array<{ key: string; kind: 'wallet'; wallet: WalletCard } | { key: string; kind: 'stock' }> = [
@@ -59,8 +52,23 @@ export function CardCarousel({
 
   return (
     <div className="w-full space-y-3.5">
-      {/* Centered Peeking Horizontal Card Deck */}
-      <div className="relative flex items-center justify-center py-1 overflow-hidden">
+      {/* Centered Peeking Horizontal Card Deck (fixed-height absolute stage for zero layout jump) */}
+      <div
+        className="relative flex items-center justify-center py-1 overflow-hidden touch-pan-y select-none"
+        onPointerDown={(e) => {
+          pointerStartX.current = e.clientX;
+        }}
+        onPointerUp={(e) => {
+          if (pointerStartX.current === null) return;
+          const delta = e.clientX - pointerStartX.current;
+          pointerStartX.current = null;
+          if (delta < -40) goToIndex(activeIndex + 1);
+          else if (delta > 40) goToIndex(activeIndex - 1);
+        }}
+        onPointerCancel={() => {
+          pointerStartX.current = null;
+        }}
+      >
         <button
           type="button"
           onClick={() => goToIndex(activeIndex - 1)}
@@ -81,37 +89,21 @@ export function CardCarousel({
           <ChevronRight className="w-4 h-4" />
         </button>
 
-        <div className="relative w-full max-w-[860px] mx-auto flex items-center justify-center min-h-[186px] sm:min-h-[202px] px-2 sm:px-14">
+        <div className="relative w-full max-w-[860px] mx-auto flex items-center justify-center h-[196px] sm:h-[208px]">
           {slides.map((slide, idx) => {
             const offset = idx - activeIndex;
             const isCenter = offset === 0;
-            const isLeft = offset === -1;
-            const isRight = offset === 1;
+            const absOffset = Math.abs(offset);
 
-            if (Math.abs(offset) > 2) return null;
-
-            const xTranslate =
-              offset === 0
-                ? '0%'
-                : offset === -1
-                  ? '-28%'
-                  : offset === 1
-                    ? '28%'
-                    : offset < 0
-                      ? '-48%'
-                      : '48%';
-
-            const scale = isCenter ? 1 : isLeft || isRight ? 0.89 : 0.8;
-            const zIndex = isCenter ? 20 : isLeft || isRight ? 10 : 5;
-            const opacity = isCenter ? 1 : isLeft || isRight ? 0.88 : 0;
+            const xTranslate = `${offset * 28}%`;
+            const scale = isCenter ? 1 : absOffset === 1 ? 0.88 : 0.78;
+            const zIndex = isCenter ? 20 : absOffset === 1 ? 10 : 1;
+            const opacity = isCenter ? 1 : absOffset === 1 ? 0.86 : 0;
 
             return (
               <motion.div
                 key={slide.key}
-                drag={isCenter ? 'x' : false}
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={0.28}
-                onDragEnd={isCenter ? handleDragEnd : undefined}
+                initial={false}
                 animate={{
                   x: xTranslate,
                   scale,
@@ -119,13 +111,16 @@ export function CardCarousel({
                 }}
                 transition={{
                   type: 'spring',
-                  stiffness: 340,
-                  damping: 30,
+                  stiffness: 260,
+                  damping: 28,
+                  mass: 0.9,
                 }}
-                style={{ zIndex }}
-                className={`${
-                  isCenter ? 'relative cursor-grab active:cursor-grabbing' : 'absolute cursor-pointer'
-                } w-full max-w-[275px] sm:max-w-[395px]`}
+                style={{
+                  zIndex,
+                  pointerEvents: absOffset <= 1 ? 'auto' : 'none',
+                  willChange: 'transform, opacity',
+                }}
+                className="absolute w-full max-w-[272px] sm:max-w-[390px] cursor-pointer"
                 onClick={() => {
                   if (!isCenter) {
                     goToIndex(idx);
