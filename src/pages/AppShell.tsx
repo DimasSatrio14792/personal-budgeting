@@ -46,10 +46,10 @@ const NAV_ITEMS: { id: AppTab; label: string; icon: any }[] = [
   { id: 'transactions', label: 'Riwayat', icon: ListOrdered },
   { id: 'service_motor', label: 'Servis Motor', icon: Bike },
   { id: 'service_mobil', label: 'Servis Mobil', icon: Car },
+  { id: 'settings', label: 'Pengaturan Akun', icon: Settings },
   { id: 'wallets', label: 'Kartu & Saldo', icon: CreditCard },
   { id: 'stocks', label: 'Saham', icon: TrendingUp },
   { id: 'budgets', label: 'Anggaran', icon: PieChart },
-  { id: 'settings', label: 'Akun & Tema', icon: Settings },
 ];
 
 export function AppShell({
@@ -216,9 +216,9 @@ export function AppShell({
         </main>
       </div>
 
-      {/* Mobile Bottom Navigation Dock: Beranda | Riwayat | + | Motor | Mobil */}
+      {/* Mobile Bottom Navigation Dock: Beranda | Riwayat | + | Motor | Mobil | Akun */}
       <nav
-        className={`lg:hidden fixed bottom-2.5 left-2.5 right-2.5 z-40 rounded-3xl px-1.5 py-2 flex items-center justify-around shadow-xl border ${
+        className={`lg:hidden fixed bottom-2.5 left-2 right-2 z-40 rounded-3xl px-1 py-2 flex items-center justify-around shadow-xl border ${
           isNoir
             ? 'bg-zinc-950/92 backdrop-blur-xl text-zinc-100 border-white/15'
             : 'bg-gradient-to-r from-[#004A98] via-[#0060AF] to-[#0077D4] dark:from-[#071635] dark:to-[#0F316E] text-white border-white/20'
@@ -235,7 +235,7 @@ export function AppShell({
               key={item.id}
               type="button"
               onClick={() => setActiveTab(item.id)}
-              className={`flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-[10px] font-bold cursor-pointer min-w-0 ${
+              className={`flex flex-col items-center gap-0.5 px-1.5 py-1 rounded-xl text-[9.5px] font-bold cursor-pointer min-w-0 ${
                 active ? 'opacity-100' : 'opacity-65'
               }`}
             >
@@ -248,7 +248,7 @@ export function AppShell({
         <button
           type="button"
           onClick={() => handleOpenTxModal('expense')}
-          className={`-mt-6 w-11 h-11 rounded-2xl rotate-45 border-2 border-white shadow-lg flex items-center justify-center cursor-pointer shrink-0 ${
+          className={`-mt-6 w-10 h-10 rounded-2xl rotate-45 border-2 border-white shadow-lg flex items-center justify-center cursor-pointer shrink-0 ${
             isNoir ? 'bg-zinc-100 text-zinc-950' : 'bg-gradient-to-br from-sky-400 to-blue-600 text-white'
           }`}
           title="Catat Transaksi"
@@ -259,6 +259,7 @@ export function AppShell({
         {[
           { id: 'service_motor' as AppTab, label: 'Motor', icon: Bike },
           { id: 'service_mobil' as AppTab, label: 'Mobil', icon: Car },
+          { id: 'settings' as AppTab, label: 'Akun', icon: Settings },
         ].map((item) => {
           const Icon = item.icon;
           const active = activeTab === item.id;
@@ -267,7 +268,7 @@ export function AppShell({
               key={item.id}
               type="button"
               onClick={() => setActiveTab(item.id)}
-              className={`flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-xl text-[10px] font-bold cursor-pointer min-w-0 ${
+              className={`flex flex-col items-center gap-0.5 px-1.5 py-1 rounded-xl text-[9.5px] font-bold cursor-pointer min-w-0 ${
                 active ? 'opacity-100' : 'opacity-65'
               }`}
             >
