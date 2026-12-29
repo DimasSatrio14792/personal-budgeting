@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="pbBg" x1="40" y1="30" x2="472" y2="482" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#003E82" />
+      <stop offset="52%" stop-color="#0066CC" />
+      <stop offset="100%" stop-color="#00A8E8" />
+    </linearGradient>
+    <linearGradient id="pbCardBack" x1="120" y1="120" x2="380" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.45)" />
+      <stop offset="100%" stop-color="rgba(255,255,255,0.12)" />
+    </linearGradient>
+    <linearGradient id="pbCardFront" x1="112" y1="170" x2="396" y2="392" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E0F2FE" />
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="124" fill="url(#pbBg)" />
+  <circle cx="400" cy="110" r="110" fill="rgba(255,255,255,0.14)" />
+  <rect x="128" y="118" width="268" height="176" rx="34" transform="rotate(-7 262 206)" fill="url(#pbCardBack)" stroke="rgba(255,255,255,0.42)" stroke-width="4" />
+  <rect x="108" y="176" width="296" height="196" rx="38" fill="url(#pbCardFront)" />
+  <path d="M148 308 C186 270, 224 274, 256 248 C288 222, 326 232, 362 200" stroke="#005EB8" stroke-width="18" stroke-linecap="round" fill="none" />
+  <circle cx="362" cy="200" r="14" fill="#0095DA" />
+  <rect x="148" y="214" width="66" height="22" rx="11" fill="#BAE6FD" />
+</svg>
