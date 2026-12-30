@@ -113,7 +113,6 @@ export function GaragePage({
           <h1 className="font-display text-xl sm:text-2xl font-extrabold text-[#081F3D] dark:text-white">
             {headingTitle}
           </h1>
-          <p className="text-xs sm:text-sm text-[#4B6584] dark:text-zinc-300 mt-0.5">{headingSubtitle}</p>
         </div>
 
         <div className="flex flex-wrap gap-2">

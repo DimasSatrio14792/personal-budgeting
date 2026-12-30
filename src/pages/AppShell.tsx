@@ -216,18 +216,52 @@ export function AppShell({
         </main>
       </div>
 
-      {/* Mobile Bottom Navigation Dock: 4 items only (Dashboard | Riwayat | Target | Akun) */}
+      {/* Symmetrical Mobile Bottom Navigation Dock: Beranda | Riwayat | Target | + | Motor | Mobil | Akun */}
       <nav
-        className={`lg:hidden fixed bottom-3 left-3 right-3 z-40 rounded-3xl px-2 py-2.5 grid grid-cols-4 items-center shadow-xl border ${
+        className={`lg:hidden fixed bottom-2.5 left-2 right-2 z-40 rounded-3xl px-1 py-2 grid grid-cols-7 items-center shadow-xl border ${
           isNoir
-            ? 'bg-zinc-950/94 backdrop-blur-xl text-zinc-100 border-white/15'
+            ? 'bg-zinc-950/92 backdrop-blur-xl text-zinc-100 border-white/15'
             : 'bg-gradient-to-r from-[#004A98] via-[#0060AF] to-[#0077D4] dark:from-[#071635] dark:to-[#0F316E] text-white border-white/20'
         }`}
       >
         {[
-          { id: 'overview' as AppTab, label: 'Dashboard', icon: LayoutDashboard },
+          { id: 'overview' as AppTab, label: 'Beranda', icon: LayoutDashboard },
           { id: 'transactions' as AppTab, label: 'Riwayat', icon: ListOrdered },
           { id: 'budgets' as AppTab, label: 'Target', icon: PieChart },
+        ].map((item) => {
+          const Icon = item.icon;
+          const active = activeTab === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setActiveTab(item.id)}
+              className={`flex flex-col items-center gap-0.5 py-1 rounded-xl text-[9.5px] font-bold cursor-pointer min-w-0 ${
+                active ? 'opacity-100' : 'opacity-65'
+              }`}
+            >
+              <Icon className="w-4 h-4 shrink-0" />
+              <span className="truncate w-full text-center">{item.label}</span>
+            </button>
+          );
+        })}
+
+        <div className="flex justify-center">
+          <button
+            type="button"
+            onClick={() => handleOpenTxModal('expense')}
+            className={`-mt-6 w-10 h-10 rounded-2xl rotate-45 border-2 border-white shadow-lg flex items-center justify-center cursor-pointer shrink-0 ${
+              isNoir ? 'bg-zinc-100 text-zinc-950' : 'bg-gradient-to-br from-sky-400 to-blue-600 text-white'
+            }`}
+            title="Catat Transaksi"
+          >
+            <span className="-rotate-45 text-lg font-bold leading-none">+</span>
+          </button>
+        </div>
+
+        {[
+          { id: 'service_motor' as AppTab, label: 'Motor', icon: Bike },
+          { id: 'service_mobil' as AppTab, label: 'Mobil', icon: Car },
           { id: 'settings' as AppTab, label: 'Akun', icon: Settings },
         ].map((item) => {
           const Icon = item.icon;
@@ -237,12 +271,12 @@ export function AppShell({
               key={item.id}
               type="button"
               onClick={() => setActiveTab(item.id)}
-              className={`flex flex-col items-center gap-1 py-1.5 rounded-2xl text-xs font-semibold cursor-pointer transition-all ${
-                active ? 'opacity-100 bg-white/15' : 'opacity-70 hover:opacity-95'
+              className={`flex flex-col items-center gap-0.5 py-1 rounded-xl text-[9.5px] font-bold cursor-pointer min-w-0 ${
+                active ? 'opacity-100' : 'opacity-65'
               }`}
             >
-              <Icon className="w-5 h-5 shrink-0 stroke-[1.85]" />
-              <span>{item.label}</span>
+              <Icon className="w-4 h-4 shrink-0" />
+              <span className="truncate w-full text-center">{item.label}</span>
             </button>
           );
         })}

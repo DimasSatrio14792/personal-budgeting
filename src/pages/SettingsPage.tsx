@@ -76,9 +76,6 @@ export function SettingsPage({ user, theme, onToggleTheme, onDataChanged }: Sett
         <h1 className="font-display text-2xl font-extrabold text-[#081F3D] dark:text-white">
           Akun &amp; Tampilan
         </h1>
-        <p className="text-xs sm:text-sm text-[#4B6584] dark:text-zinc-400">
-          Pilih tema Putih Biru, Hitam Biru, atau Hitam · Abu · Putih Elegan serta kelola profil Anda.
-        </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">

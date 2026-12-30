@@ -57,9 +57,6 @@ export function WalletsPage({ wallets, theme = 'light', onOpenTxModal, onDataCha
           <h1 className="font-display text-2xl font-extrabold text-[#081F3D] dark:text-white">
             Kartu BCA, GoPay, OCBC & Dompet Lainnya
           </h1>
-          <p className="text-xs sm:text-sm text-[#4B6584] dark:text-sky-200/75">
-            Kelola saldo kartu, lakukan transfer antar rekening, atau sesuaikan saldo awal Anda.
-          </p>
         </div>
 
         <div className="flex flex-wrap gap-2">

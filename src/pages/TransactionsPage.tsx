@@ -102,9 +102,6 @@ export function TransactionsPage({ wallets, onOpenTxModal, onDataChanged }: Tran
           <h1 className="font-display text-2xl font-extrabold text-[#081F3D] dark:text-white">
             Riwayat Transaksi
           </h1>
-          <p className="text-xs sm:text-sm text-[#4B6584] dark:text-sky-200/75">
-            Catatan lengkap pemasukan, pengeluaran, perawatan kendaraan, dan saham beserta waktu transaksi.
-          </p>
         </div>
 
         <div className="flex flex-wrap gap-2">

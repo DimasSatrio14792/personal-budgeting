@@ -64,9 +64,6 @@ export function StocksPage({ onOpenTxModal, refreshTrigger, onDataChanged }: Sto
           <h1 className="font-display text-2xl font-extrabold text-[#081F3D] dark:text-white">
             Portofolio Saham
           </h1>
-          <p className="text-xs sm:text-sm text-[#4B6584] dark:text-sky-200/75">
-            Catatan tabungan saham, jumlah lot, perkembangan nilai investasi, dan riwayat dividen Anda.
-          </p>
         </div>
 
         <div className="flex flex-wrap gap-2">
