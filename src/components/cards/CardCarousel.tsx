@@ -120,7 +120,7 @@ export function CardCarousel({
                   pointerEvents: absOffset <= 1 ? 'auto' : 'none',
                   willChange: 'transform, opacity',
                 }}
-                className="absolute w-full max-w-[260px] sm:max-w-[380px] cursor-pointer"
+                className="absolute w-full max-w-[292px] sm:max-w-[385px] cursor-pointer"
                 onClick={() => {
                   if (!isCenter) {
                     goToIndex(idx);

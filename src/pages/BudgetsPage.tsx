@@ -127,16 +127,7 @@ export function BudgetsPage({ refreshTrigger, onDataChanged }: BudgetsPageProps)
   ];
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="font-display text-xl sm:text-2xl font-extrabold text-[#081F3D] dark:text-white">
-          Forecast Nabung &amp; Target Keuangan
-        </h1>
-        <p className="text-xs sm:text-sm text-[#4B6584] dark:text-zinc-300 mt-0.5">
-          Simulasikan rencana menabung Anda, pantau kapan target tercapai, dan jaga semangat kumpulkan dana.
-        </p>
-      </div>
-
+    <div className="space-y-5">
       {/* Motivational Overall Progress + Forecast Simulator */}
       <GlassPanel strong className="p-5 sm:p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-sky-500/15 dark:border-white/10">
