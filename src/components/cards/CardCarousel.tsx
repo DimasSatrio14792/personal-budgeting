@@ -95,10 +95,10 @@ export function CardCarousel({
             const isCenter = offset === 0;
             const absOffset = Math.abs(offset);
 
-            const xTranslate = `${offset * 28}%`;
+            const xTranslate = `${offset * 90}%`;
             const scale = isCenter ? 1 : absOffset === 1 ? 0.88 : 0.78;
             const zIndex = isCenter ? 20 : absOffset === 1 ? 10 : 1;
-            const opacity = isCenter ? 1 : absOffset === 1 ? 0.86 : 0;
+            const opacity = isCenter ? 1 : absOffset === 1 ? 0.92 : 0;
 
             return (
               <motion.div
@@ -120,7 +120,7 @@ export function CardCarousel({
                   pointerEvents: absOffset <= 1 ? 'auto' : 'none',
                   willChange: 'transform, opacity',
                 }}
-                className="absolute w-full max-w-[272px] sm:max-w-[390px] cursor-pointer"
+                className="absolute w-full max-w-[260px] sm:max-w-[380px] cursor-pointer"
                 onClick={() => {
                   if (!isCenter) {
                     goToIndex(idx);

@@ -157,15 +157,15 @@ export function AnimatedMoney({
   const abs = Math.abs(display);
   let text = '';
   if (compact && abs >= 1_000_000_000) {
-    text = `${display < 0 ? '-' : ''}Rp ${(abs / 1_000_000_000).toFixed(2)} M`;
+    text = `${display < 0 ? '-' : ''}Rp\u00A0${(abs / 1_000_000_000).toFixed(2)}\u00A0M`;
   } else if (compact && abs >= 1_000_000) {
-    text = `${display < 0 ? '-' : ''}Rp ${(abs / 1_000_000).toFixed(2)} Jt`;
+    text = `${display < 0 ? '-' : ''}Rp\u00A0${(abs / 1_000_000).toFixed(2)}\u00A0Jt`;
   } else {
     const formatted = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 }).format(Math.round(abs));
-    text = `${display < 0 ? '-Rp ' : 'Rp '}${formatted}`;
+    text = `${display < 0 ? '-Rp\u00A0' : 'Rp\u00A0'}${formatted}`;
   }
 
-  return <span className={`font-num ${className}`}>{text}</span>;
+  return <span className={`font-num whitespace-nowrap ${className}`}>{text}</span>;
 }
 
 import { ThemeMode } from '../../types';

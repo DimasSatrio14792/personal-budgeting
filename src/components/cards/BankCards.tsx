@@ -93,17 +93,17 @@ export function VisualBankCard({
   const cardTheme =
     theme === 'noir'
       ? wallet.provider === 'bca'
-        ? 'from-zinc-800/90 via-zinc-700/80 to-zinc-900/95'
+        ? 'from-[#1f1f24] via-[#27272d] to-[#111114]'
         : wallet.provider === 'gopay'
-          ? 'from-zinc-700/85 via-neutral-600/75 to-zinc-900/95'
-          : 'from-neutral-900/95 via-zinc-800/85 to-black/95'
+          ? 'from-[#26262b] via-[#34343b] to-[#141417]'
+          : 'from-[#141417] via-[#1d1d22] to-[#09090b]'
       : wallet.provider === 'bca'
-        ? 'from-white/30 via-sky-200/20 to-blue-950/35'
+        ? 'from-[#0a4b99] via-[#1666c4] to-[#0d3b7a]'
         : wallet.provider === 'gopay'
-          ? 'from-cyan-200/25 via-sky-300/20 to-blue-900/35'
+          ? 'from-[#0277b5] via-[#0ea5e9] to-[#0369a1]'
           : wallet.provider === 'ocbc'
-            ? 'from-slate-900/75 via-blue-950/70 to-indigo-950/85'
-            : 'from-white/25 via-blue-300/20 to-slate-900/45';
+            ? 'from-[#0d1d3a] via-[#173266] to-[#0b162e]'
+            : 'from-[#123d85] via-[#1e5bb8] to-[#0b2654]';
 
   return (
     <motion.div
@@ -213,11 +213,11 @@ export function StockPortfolioCard({
         onOpenStocks();
       }}
       className={`kb-card-shine relative overflow-hidden rounded-[22px] ${
-        compact ? 'p-4 min-h-[168px]' : 'p-5 min-h-[186px]'
-      } flex flex-col justify-between cursor-pointer select-none text-white backdrop-blur-xl shadow-[0_18px_36px_-14px_rgba(0,0,0,0.45)] border border-white/30 ${
+        compact ? 'p-4 min-h-[164px]' : 'p-4 sm:p-5 min-h-[176px] sm:min-h-[186px]'
+      } flex flex-col justify-between cursor-pointer select-none text-white shadow-[0_18px_36px_-14px_rgba(0,0,0,0.45)] border border-white/30 ${
         theme === 'noir'
-          ? 'bg-gradient-to-br from-zinc-900/95 via-neutral-800/85 to-black/95'
-          : 'bg-gradient-to-br from-slate-900/65 via-blue-950/65 to-sky-900/75'
+          ? 'bg-gradient-to-br from-[#16161a] via-[#222228] to-[#09090b]'
+          : 'bg-gradient-to-br from-[#0b254f] via-[#133b7a] to-[#0a4d8c]'
       }`}
     >
       {rippleNodes}

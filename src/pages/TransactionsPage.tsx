@@ -180,30 +180,31 @@ export function TransactionsPage({ wallets, onOpenTxModal, onDataChanged }: Tran
           </RippleButton>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-sky-500/15 text-xs">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[#4B6584] dark:text-sky-200/75">Rentang Tanggal:</span>
-            <input
-              type="date"
-              value={dateFrom}
-              onChange={(e) => setDateFrom(e.target.value)}
-              className="px-2.5 py-1 rounded-xl glass-panel font-num"
-            />
-            <span>hingga</span>
-            <input
-              type="date"
-              value={dateTo}
-              onChange={(e) => setDateTo(e.target.value)}
-              className="px-2.5 py-1 rounded-xl glass-panel font-num"
-            />
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-sky-500/15 text-xs">
+          <div className="space-y-1.5 sm:space-y-0 sm:flex sm:items-center sm:gap-2">
+            <span className="text-[#4B6584] dark:text-sky-200/75 block sm:inline">Rentang Tanggal:</span>
+            <div className="grid grid-cols-2 sm:flex sm:items-center gap-2">
+              <input
+                type="date"
+                value={dateFrom}
+                onChange={(e) => setDateFrom(e.target.value)}
+                className="w-full px-2.5 py-1.5 rounded-xl glass-panel font-num"
+              />
+              <input
+                type="date"
+                value={dateTo}
+                onChange={(e) => setDateTo(e.target.value)}
+                className="w-full px-2.5 py-1.5 rounded-xl glass-panel font-num"
+              />
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 font-num">
-            <span>Jumlah: <strong>{totals.count}</strong></span>
-            <span className="text-emerald-600 dark:text-emerald-400">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-num">
+            <span className="whitespace-nowrap">Jumlah: <strong>{totals.count}</strong></span>
+            <span className="text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
               Masuk: <strong>{formatIDR(totals.totalInflow)}</strong>
             </span>
-            <span className="text-rose-600 dark:text-rose-400">
+            <span className="text-rose-600 dark:text-rose-400 whitespace-nowrap">
               Keluar &amp; Investasi: <strong>{formatIDR(totals.totalOutflow)}</strong>
             </span>
           </div>

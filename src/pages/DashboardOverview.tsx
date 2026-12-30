@@ -54,11 +54,11 @@ function QuickActionTile({
         triggerRipple(e);
         onClick();
       }}
-      className="relative overflow-hidden flex flex-col items-center justify-center gap-2 py-3 px-1.5 rounded-2xl bg-sky-50/80 dark:bg-white/6 border border-sky-500/15 dark:border-white/12 hover:border-sky-500/40 dark:hover:border-white/30 transition-colors cursor-pointer"
+      className="relative overflow-hidden flex flex-col items-center justify-center gap-1.5 py-2.5 px-1 rounded-2xl bg-sky-50/80 dark:bg-white/6 border border-sky-500/15 dark:border-white/12 hover:border-sky-500/40 dark:hover:border-white/30 transition-colors cursor-pointer"
     >
       {rippleNodes}
       <Icon className="w-5 h-5 text-[#081F3D] dark:text-white stroke-[1.75]" />
-      <span className="text-[11px] sm:text-xs font-semibold text-[#0A2540] dark:text-zinc-100 text-center leading-tight">
+      <span className="text-[10.5px] sm:text-xs font-semibold text-[#0A2540] dark:text-zinc-100 text-center leading-tight">
         {label}
       </span>
     </motion.button>
@@ -84,7 +84,7 @@ function CategoryGridItem({
         triggerRipple(e);
         onClick();
       }}
-      className="relative overflow-hidden flex flex-col items-center gap-2 py-3.5 px-2 rounded-2xl bg-sky-50/80 dark:bg-white/6 border border-sky-500/15 dark:border-white/12 hover:border-sky-500/40 dark:hover:border-white/30 transition-colors cursor-pointer"
+      className="relative overflow-hidden h-full flex flex-col items-center justify-center gap-2 py-3.5 px-1.5 rounded-2xl bg-sky-50/80 dark:bg-white/6 border border-sky-500/15 dark:border-white/12 hover:border-sky-500/40 dark:hover:border-white/30 transition-colors cursor-pointer"
     >
       {rippleNodes}
       <div className="w-10 h-10 rounded-full bg-sky-500/12 dark:bg-white/12 flex items-center justify-center text-[#005BAE] dark:text-white">
@@ -129,7 +129,7 @@ export function DashboardOverview({
               <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center font-bold text-xs sm:text-sm text-white shrink-0">
                 {initials || 'PB'}
               </div>
-              <h1 className="font-display text-sm sm:text-xl font-bold tracking-tight text-white truncate">
+              <h1 className="font-display text-sm sm:text-xl font-bold tracking-tight text-white leading-snug">
                 Good Morning, {data.user.fullName}
               </h1>
             </div>
@@ -148,7 +148,7 @@ export function DashboardOverview({
                 <button
                   type="button"
                   onClick={onSignOut}
-                  className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md flex items-center justify-center transition-colors cursor-pointer"
+                  className="hidden sm:flex w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md items-center justify-center transition-colors cursor-pointer"
                   title="Keluar"
                 >
                   <LogOut className="w-4 h-4" />

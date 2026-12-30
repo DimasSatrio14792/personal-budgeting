@@ -158,16 +158,16 @@ export function StocksPage({ onOpenTxModal, refreshTrigger, onDataChanged }: Sto
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2 text-xs pt-2 border-t border-sky-500/10">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs pt-2 border-t border-sky-500/10">
                     <div>
                       <p className="text-[#4B6584] dark:text-sky-200/70">Kepemilikan</p>
-                      <p className="font-bold font-num">{h.lots} Lot ({h.shares.toLocaleString('id-ID')} lbr)</p>
+                      <p className="font-bold font-num whitespace-nowrap">{h.lots} Lot ({h.shares.toLocaleString('id-ID')} lbr)</p>
                     </div>
                     <div>
                       <p className="text-[#4B6584] dark:text-sky-200/70">Harga Rata-rata</p>
-                      <p className="font-bold font-num">{formatIDR(h.avgBuyPrice)}</p>
+                      <p className="font-bold font-num whitespace-nowrap">{formatIDR(h.avgBuyPrice)}</p>
                     </div>
-                    <div>
+                    <div className="col-span-2 sm:col-span-1">
                       <p className="text-[#4B6584] dark:text-sky-200/70">Harga Kini</p>
                       {editingId === h.id ? (
                         <div className="flex items-center gap-1 mt-0.5">
@@ -203,9 +203,9 @@ export function StocksPage({ onOpenTxModal, refreshTrigger, onDataChanged }: Sto
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between text-xs pt-2 border-t border-sky-500/10">
-                    <span>Total Modal: <strong className="font-num">{formatIDR(h.totalInvested)}</strong></span>
-                    <span>Nilai Kini: <strong className="font-num text-[#005BAE] dark:text-sky-300">{formatIDR(h.marketValue)}</strong></span>
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs pt-2 border-t border-sky-500/10">
+                    <span className="whitespace-nowrap">Total Modal: <strong className="font-num">{formatIDR(h.totalInvested)}</strong></span>
+                    <span className="whitespace-nowrap">Nilai Kini: <strong className="font-num text-[#005BAE] dark:text-sky-300">{formatIDR(h.marketValue)}</strong></span>
                   </div>
                 </motion.div>
               );

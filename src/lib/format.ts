@@ -2,14 +2,14 @@ export function formatIDR(amount: number, compact = false): string {
   const num = Number(amount || 0);
   if (compact) {
     const abs = Math.abs(num);
-    if (abs >= 1_000_000_000) return `${num < 0 ? '-' : ''}Rp ${(abs / 1_000_000_000).toFixed(2)} M`;
-    if (abs >= 1_000_000) return `${num < 0 ? '-' : ''}Rp ${(abs / 1_000_000).toFixed(2)} Jt`;
-    if (abs >= 1_000) return `${num < 0 ? '-' : ''}Rp ${(abs / 1_000).toFixed(0)} Rb`;
+    if (abs >= 1_000_000_000) return `${num < 0 ? '-' : ''}Rp\u00A0${(abs / 1_000_000_000).toFixed(2)}\u00A0M`;
+    if (abs >= 1_000_000) return `${num < 0 ? '-' : ''}Rp\u00A0${(abs / 1_000_000).toFixed(2)}\u00A0Jt`;
+    if (abs >= 1_000) return `${num < 0 ? '-' : ''}Rp\u00A0${(abs / 1_000).toFixed(0)}\u00A0Rb`;
   }
   const formatted = new Intl.NumberFormat('id-ID', {
     maximumFractionDigits: 0,
   }).format(Math.round(Math.abs(num)));
-  return `${num < 0 ? '-Rp ' : 'Rp '}${formatted}`;
+  return `${num < 0 ? '-Rp\u00A0' : 'Rp\u00A0'}${formatted}`;
 }
 
 export function formatIndonesianDate(dateStr: string): string {

@@ -251,10 +251,12 @@ export function GaragePage({
               {v.notes && <p className="text-xs text-[#4B6584] dark:text-zinc-400">{v.notes}</p>}
               <div className="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-sky-500/15 dark:border-white/10 font-num">
                 <div>
-                  Jarak Tempuh: <strong>{Number(v.current_odometer).toLocaleString('id-ID')} km</strong>
+                  <span className="text-[#4B6584] dark:text-zinc-400 block">Jarak Tempuh</span>
+                  <strong className="whitespace-nowrap">{Number(v.current_odometer).toLocaleString('id-ID')} km</strong>
                 </div>
                 <div>
-                  Servis Berikutnya: <strong>{Number(v.next_service_odometer).toLocaleString('id-ID')} km</strong>
+                  <span className="text-[#4B6584] dark:text-zinc-400 block">Servis Berikutnya</span>
+                  <strong className="whitespace-nowrap">{Number(v.next_service_odometer).toLocaleString('id-ID')} km</strong>
                 </div>
               </div>
               {remainingKm > 0 && (
@@ -278,7 +280,7 @@ export function GaragePage({
             <button
               type="button"
               onClick={() => onOpenTxModal(activeModalType)}
-              className="text-xs font-semibold text-[#0060AF] dark:text-zinc-200 hover:underline cursor-pointer"
+              className="text-xs font-semibold text-[#0060AF] dark:text-zinc-200 hover:underline cursor-pointer whitespace-nowrap shrink-0"
             >
               Catat Sekarang →
             </button>
@@ -317,16 +319,16 @@ export function GaragePage({
               >
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
                   <div>
-                    <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#0060AF] dark:bg-zinc-200 text-white dark:text-zinc-950">
                         {s.vehicle_type === 'mobil' ? 'Mobil' : 'Motor'}
                       </span>
                       <span className="font-bold text-sm text-[#081F3D] dark:text-white">{s.service_type}</span>
-                      <span className="text-xs text-[#4B6584] dark:text-zinc-400">· {s.vehicle_label}</span>
                     </div>
-                    <p className="text-xs font-num text-[#4B6584] dark:text-zinc-400 mt-1">
+                    <p className="text-xs text-[#4B6584] dark:text-zinc-300 mt-0.5">{s.vehicle_label}</p>
+                    <p className="text-xs font-num text-[#4B6584] dark:text-zinc-400 mt-0.5">
                       {formatIndonesianDate(s.tx_date)} • {s.tx_time.slice(0, 5)} · {s.workshop_name} ·{' '}
-                      {Number(s.odometer_km).toLocaleString('id-ID')} km · {s.wallet_name}
+                      <span className="whitespace-nowrap">{Number(s.odometer_km).toLocaleString('id-ID')} km</span> · {s.wallet_name}
                     </p>
                   </div>
                   <div className="sm:text-right">

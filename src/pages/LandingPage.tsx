@@ -61,8 +61,8 @@ const PREVIEW_CARDS = [
     subtitle: 'Tahapan',
     balance: 24850000,
     number: '•••• 3402',
-    gradient: 'from-white/30 via-sky-200/20 to-blue-950/35',
-    noirGradient: 'from-zinc-800/90 via-zinc-700/80 to-zinc-950/95',
+    gradient: 'from-[#0a4b99] via-[#1666c4] to-[#0d3b7a]',
+    noirGradient: 'from-[#1f1f24] via-[#27272d] to-[#111114]',
     badge: 'BCA',
   },
   {
@@ -71,8 +71,8 @@ const PREVIEW_CARDS = [
     subtitle: 'Dompet Digital',
     balance: 2345000,
     number: '•••• 9210',
-    gradient: 'from-cyan-200/25 via-sky-300/20 to-blue-900/35',
-    noirGradient: 'from-zinc-700/85 via-neutral-600/75 to-zinc-900/95',
+    gradient: 'from-[#0277b5] via-[#0ea5e9] to-[#0369a1]',
+    noirGradient: 'from-[#26262b] via-[#34343b] to-[#141417]',
     badge: 'GoPay',
   },
   {
@@ -81,8 +81,8 @@ const PREVIEW_CARDS = [
     subtitle: 'Nyala',
     balance: 18200000,
     number: '•••• 1185',
-    gradient: 'from-slate-900/75 via-blue-950/70 to-indigo-950/85',
-    noirGradient: 'from-neutral-900/95 via-zinc-800/85 to-black/95',
+    gradient: 'from-[#0d1d3a] via-[#173266] to-[#0b162e]',
+    noirGradient: 'from-[#141417] via-[#1d1d22] to-[#09090b]',
     badge: 'OCBC',
   },
   {
@@ -91,8 +91,8 @@ const PREVIEW_CARDS = [
     subtitle: '4 Emiten Pilihan',
     balance: 32735000,
     number: 'BBCA · BBRI · BMRI',
-    gradient: 'from-slate-900/70 via-blue-950/70 to-sky-900/75',
-    noirGradient: 'from-zinc-900/95 via-neutral-800/85 to-black/95',
+    gradient: 'from-[#0b254f] via-[#133b7a] to-[#0a4d8c]',
+    noirGradient: 'from-[#16161a] via-[#222228] to-[#09090b]',
     badge: 'Saham',
   },
 ];
@@ -178,12 +178,12 @@ export function LandingPage({
       <div className="pointer-events-none fixed top-1/3 -right-32 w-[480px] h-[480px] rounded-full bg-[#0060AF]/14 dark:bg-blue-500/12 blur-3xl" />
 
       {/* Top Floating Glass Navbar */}
-      <header className="sticky top-0 z-40 px-4 sm:px-8 pt-3">
-        <div className="max-w-7xl mx-auto glass-panel-strong rounded-3xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <BrandLogo size={38} theme={theme} />
-            <div>
-              <span className="font-display font-bold text-base sm:text-lg tracking-tight text-[#08203E] dark:text-white block leading-none">
+      <header className="sticky top-0 z-40 px-2.5 sm:px-8 pt-2.5 sm:pt-3">
+        <div className="max-w-7xl mx-auto glass-panel-strong rounded-3xl px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <BrandLogo size={32} theme={theme} className="sm:w-[38px] sm:h-[38px]" />
+            <div className="min-w-0">
+              <span className="font-display font-bold text-xs sm:text-lg tracking-tight text-[#08203E] dark:text-white block leading-tight truncate">
                 Personal Budgeting
               </span>
               <p className="text-[11px] text-[#4B6584] dark:text-zinc-400 hidden sm:block mt-1">
@@ -207,14 +207,14 @@ export function LandingPage({
             </a>
           </nav>
 
-          <div className="flex items-center gap-2 sm:gap-2.5">
-            <ThemeToggleButton theme={theme} onToggle={onToggleTheme} />
-            <RippleButton variant="glass" size="sm" onClick={() => onNavigateAuth('signin')}>
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            <ThemeToggleButton theme={theme} onToggle={onToggleTheme} compact />
+            <RippleButton variant="glass" size="sm" className="!px-2.5 !py-1.5 sm:!px-3.5 sm:!py-2" onClick={() => onNavigateAuth('signin')}>
               Masuk
             </RippleButton>
-            <RippleButton variant="primary" size="sm" onClick={() => onNavigateAuth('signup')}>
+            <RippleButton variant="primary" size="sm" className="!px-2.5 !py-1.5 sm:!px-3.5 sm:!py-2" onClick={() => onNavigateAuth('signup')}>
               Daftar
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
             </RippleButton>
           </div>
         </div>
@@ -269,18 +269,18 @@ export function LandingPage({
             </div>
 
             {/* Quick Highlight Stats */}
-            <div className="grid grid-cols-3 gap-3 pt-1 max-w-lg">
-              <div className="glass-panel rounded-2xl p-3">
-                <p className="font-num font-bold text-base sm:text-lg text-[#081F3D] dark:text-white">BCA · GoPay · OCBC</p>
-                <p className="text-[11px] text-[#4B6584] dark:text-zinc-400">Terhubung rapi</p>
+            <div className="grid grid-cols-3 gap-2 sm:gap-3 pt-1 max-w-lg">
+              <div className="glass-panel rounded-2xl p-2.5 sm:p-3">
+                <p className="font-num font-bold text-xs sm:text-base text-[#081F3D] dark:text-white">3 Kartu</p>
+                <p className="text-[10px] sm:text-[11px] text-[#4B6584] dark:text-zinc-400">BCA · GoPay · OCBC</p>
               </div>
-              <div className="glass-panel rounded-2xl p-3">
-                <p className="font-num font-bold text-base sm:text-lg text-[#081F3D] dark:text-white">Saham &amp; Lot</p>
-                <p className="text-[11px] text-[#4B6584] dark:text-zinc-400">Modal &amp; dividen</p>
+              <div className="glass-panel rounded-2xl p-2.5 sm:p-3">
+                <p className="font-num font-bold text-xs sm:text-base text-[#081F3D] dark:text-white">Saham</p>
+                <p className="text-[10px] sm:text-[11px] text-[#4B6584] dark:text-zinc-400">Lot &amp; dividen</p>
               </div>
-              <div className="glass-panel rounded-2xl p-3">
-                <p className="font-num font-bold text-base sm:text-lg text-[#081F3D] dark:text-white">Motor &amp; Mobil</p>
-                <p className="text-[11px] text-[#4B6584] dark:text-zinc-400">Kilometer &amp; servis</p>
+              <div className="glass-panel rounded-2xl p-2.5 sm:p-3">
+                <p className="font-num font-bold text-xs sm:text-base text-[#081F3D] dark:text-white">Garasi</p>
+                <p className="text-[10px] sm:text-[11px] text-[#4B6584] dark:text-zinc-400">Beat &amp; Sigra</p>
               </div>
             </div>
 
@@ -334,11 +334,11 @@ export function LandingPage({
 
                 {/* App Preview Top Bar */}
                 <div className="relative z-10 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-9 h-9 rounded-full bg-white/20 border border-white/30 flex items-center justify-center text-xs font-bold">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/20 border border-white/30 flex items-center justify-center text-xs font-bold shrink-0">
                       RP
                     </div>
-                    <span className="font-display font-semibold text-sm sm:text-base">
+                    <span className="font-display font-semibold text-xs sm:text-base leading-tight">
                       Good Morning, Raka Pratama
                     </span>
                   </div>
@@ -373,22 +373,22 @@ export function LandingPage({
                 </div>
 
                 {/* Total Balance */}
-                <div className="relative z-10 flex items-end justify-between">
+                <div className="relative z-10 flex items-end justify-between gap-2">
                   <div>
                     <p className="text-xs text-white/80 inline-flex items-center gap-1.5">
                       Total Saldo <Eye className="w-3.5 h-3.5 opacity-80" />
                     </p>
-                    <p className="font-num text-3xl sm:text-4xl font-bold tracking-tight mt-0.5">
+                    <p className="font-num text-2xl sm:text-4xl font-bold tracking-tight mt-0.5 whitespace-nowrap">
                       {formatIDR(totalCombinedPreview)}
                     </p>
                   </div>
-                  <span className="px-3 py-1 rounded-full bg-white/18 text-[11px] font-semibold">
-                    BCA · GoPay · OCBC · Saham
+                  <span className="px-2.5 py-1 rounded-full bg-white/18 text-[10px] sm:text-[11px] font-semibold whitespace-nowrap shrink-0">
+                    3 Kartu · Saham
                   </span>
                 </div>
 
                 {/* Centered Peeking Horizontal Card Deck inside Hero */}
-                <div className="relative flex items-center justify-center h-[182px] overflow-hidden pt-1">
+                <div className="relative flex items-center justify-center h-[178px] overflow-hidden pt-1">
                   {PREVIEW_CARDS.map((card, idx) => {
                     const offset = idx - previewCardIdx;
                     const absOffset = Math.abs(offset);
@@ -398,9 +398,9 @@ export function LandingPage({
                         key={card.key}
                         initial={false}
                         animate={{
-                          x: `${offset * 28}%`,
+                          x: `${offset * 90}%`,
                           scale: isCenter ? 1 : absOffset === 1 ? 0.88 : 0.78,
-                          opacity: isCenter ? 1 : absOffset === 1 ? 0.86 : 0,
+                          opacity: isCenter ? 1 : absOffset === 1 ? 0.92 : 0,
                         }}
                         transition={{ type: 'spring', stiffness: 260, damping: 28, mass: 0.9 }}
                         style={{
@@ -409,9 +409,9 @@ export function LandingPage({
                           willChange: 'transform, opacity',
                         }}
                         onClick={() => setPreviewCardIdx(idx)}
-                        className={`absolute w-full max-w-[295px] rounded-[22px] p-4.5 text-white bg-gradient-to-br ${
+                        className={`absolute w-full max-w-[255px] sm:max-w-[295px] rounded-[22px] p-4.5 text-white bg-gradient-to-br ${
                           isNoir ? card.noirGradient : card.gradient
-                        } backdrop-blur-xl shadow-xl border border-white/30 select-none cursor-pointer`}
+                        } shadow-xl border border-white/30 select-none cursor-pointer`}
                       >
                         <div className="flex items-center justify-between">
                           <span className="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-semibold">
@@ -476,7 +476,7 @@ export function LandingPage({
                 <button
                   type="button"
                   onClick={onDemoLogin}
-                  className="font-semibold text-[#0060AF] dark:text-white hover:underline cursor-pointer"
+                  className="font-semibold text-[#0060AF] dark:text-white hover:underline cursor-pointer whitespace-nowrap shrink-0"
                 >
                   Coba Sekarang →
                 </button>
@@ -797,7 +797,7 @@ export function LandingPage({
               ].map((card) => (
                 <div
                   key={card.label}
-                  className="glass-panel rounded-3xl p-5 flex flex-col justify-between min-h-[205px] border border-sky-500/20 dark:border-white/15"
+                  className="glass-panel rounded-3xl p-4 sm:p-5 flex flex-col justify-between min-h-[145px] sm:min-h-[175px] border border-sky-500/20 dark:border-white/15"
                 >
                   <div>
                     <p className="text-xs font-semibold text-[#4B6584] dark:text-zinc-400">Dalam {card.label}</p>

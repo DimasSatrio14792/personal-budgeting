@@ -150,7 +150,7 @@ export function BudgetsPage({ refreshTrigger, onDataChanged }: BudgetsPageProps)
               </p>
               <div className="text-xl sm:text-2xl font-extrabold text-[#081F3D] dark:text-white">
                 <AnimatedMoney value={totalGoalsSaved} />{' '}
-                <span className="text-xs font-semibold text-[#4B6584] dark:text-zinc-400 font-num">
+                <span className="text-xs font-semibold text-[#4B6584] dark:text-zinc-400 font-num whitespace-nowrap">
                   dari {formatIDR(totalGoalsTarget)}
                 </span>
               </div>
@@ -232,7 +232,7 @@ export function BudgetsPage({ refreshTrigger, onDataChanged }: BudgetsPageProps)
             {forecastBars.map((bar) => (
               <div
                 key={bar.label}
-                className="rounded-2xl p-3.5 bg-sky-50/75 dark:bg-white/6 border border-sky-500/15 dark:border-white/10 flex flex-col justify-between min-h-[155px]"
+                className="rounded-2xl p-3.5 bg-sky-50/75 dark:bg-white/6 border border-sky-500/15 dark:border-white/10 flex flex-col justify-between min-h-[124px]"
               >
                 <div>
                   <p className="text-[11px] font-semibold text-[#4B6584] dark:text-zinc-400">{bar.label}</p>
@@ -369,10 +369,10 @@ export function BudgetsPage({ refreshTrigger, onDataChanged }: BudgetsPageProps)
                 key={b.id}
                 className="p-3.5 rounded-2xl bg-white/60 dark:bg-white/5 border border-sky-500/15 dark:border-white/10 space-y-2"
               >
-                <div className="flex items-center justify-between text-xs">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
                   <span className="font-bold text-sm">{b.category}</span>
-                  <div className="flex items-center gap-2">
-                    <span className="font-num font-bold">
+                  <div className="flex items-center justify-between sm:justify-end gap-2">
+                    <span className="font-num font-bold whitespace-nowrap">
                       {formatIDR(b.spent)} / {formatIDR(b.monthlyLimit)} ({b.percent}%)
                     </span>
                     <button
