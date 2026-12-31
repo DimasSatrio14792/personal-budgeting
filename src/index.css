@@ -4,49 +4,49 @@
 
 @layer base {
   :root {
-    --font-sans: 'DM Sans', 'Poppins', system-ui, -apple-system, sans-serif;
-    --font-display: 'Poppins', 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'DM Sans', system-ui, -apple-system, sans-serif;
 
-    --kb-bg-primary: #f3f7ff;
-    --kb-bg-secondary: #e6effe;
-    --kb-text-primary: #091d36;
-    --kb-text-muted: #4b6584;
-    --kb-glass-bg: rgba(255, 255, 255, 0.72);
-    --kb-glass-strong: rgba(255, 255, 255, 0.88);
-    --kb-glass-border: rgba(0, 96, 175, 0.14);
-    --kb-glass-highlight: rgba(255, 255, 255, 0.95);
-    --kb-accent: #0060af;
+    --kb-bg-primary: #f5f7fb;
+    --kb-bg-secondary: #e9effa;
+    --kb-text-primary: #0b1527;
+    --kb-text-muted: #52637a;
+    --kb-glass-bg: rgba(255, 255, 255, 0.86);
+    --kb-glass-strong: rgba(255, 255, 255, 0.95);
+    --kb-glass-border: rgba(15, 23, 42, 0.08);
+    --kb-glass-highlight: rgba(255, 255, 255, 1);
+    --kb-accent: #005eff;
     --kb-accent-bright: #0284c7;
-    --kb-shadow: 0 18px 42px -14px rgba(0, 68, 138, 0.14), 0 4px 14px -4px rgba(0, 96, 175, 0.08);
+    --kb-shadow: 0 12px 36px -12px rgba(15, 23, 42, 0.08), 0 2px 8px -2px rgba(15, 23, 42, 0.04);
   }
 
   html.dark {
-    --kb-bg-primary: #030712;
-    --kb-bg-secondary: #071329;
-    --kb-text-primary: #f0f6ff;
-    --kb-text-muted: #8ea9cc;
-    --kb-glass-bg: rgba(10, 20, 42, 0.68);
-    --kb-glass-strong: rgba(12, 25, 52, 0.84);
-    --kb-glass-border: rgba(56, 189, 248, 0.22);
-    --kb-glass-highlight: rgba(147, 197, 253, 0.14);
+    --kb-bg-primary: #050814;
+    --kb-bg-secondary: #0b1224;
+    --kb-text-primary: #f8fafc;
+    --kb-text-muted: #94a3b8;
+    --kb-glass-bg: rgba(13, 20, 38, 0.82);
+    --kb-glass-strong: rgba(15, 23, 42, 0.92);
+    --kb-glass-border: rgba(148, 163, 184, 0.14);
+    --kb-glass-highlight: rgba(255, 255, 255, 0.06);
     --kb-accent: #38bdf8;
     --kb-accent-bright: #3b82f6;
-    --kb-shadow: 0 22px 50px -15px rgba(0, 0, 0, 0.65), 0 0 28px -8px rgba(37, 99, 235, 0.25);
+    --kb-shadow: 0 20px 48px -16px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(56, 189, 248, 0.06);
   }
 
   /* Tema Elegan Hitam · Abu-Abu · Putih */
   html.noir {
     --kb-bg-primary: #09090b;
-    --kb-bg-secondary: #18181b;
+    --kb-bg-secondary: #121215;
     --kb-text-primary: #fafafa;
     --kb-text-muted: #a1a1aa;
-    --kb-glass-bg: rgba(24, 24, 27, 0.72);
-    --kb-glass-strong: rgba(28, 28, 32, 0.88);
-    --kb-glass-border: rgba(255, 255, 255, 0.14);
-    --kb-glass-highlight: rgba(255, 255, 255, 0.10);
+    --kb-glass-bg: rgba(20, 20, 23, 0.86);
+    --kb-glass-strong: rgba(24, 24, 28, 0.94);
+    --kb-glass-border: rgba(255, 255, 255, 0.11);
+    --kb-glass-highlight: rgba(255, 255, 255, 0.06);
     --kb-accent: #ffffff;
     --kb-accent-bright: #d4d4d8;
-    --kb-shadow: 0 24px 54px -16px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --kb-shadow: 0 24px 54px -16px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   }
 
   body {
@@ -89,39 +89,48 @@
 /* Ambient white-blue, black-blue, and noir black-gray-white backgrounds */
 .kb-mesh-bg {
   background:
-    radial-gradient(circle at 12% 14%, rgba(0, 118, 226, 0.16) 0%, transparent 42%),
-    radial-gradient(circle at 86% 10%, rgba(56, 189, 248, 0.18) 0%, transparent 40%),
-    radial-gradient(circle at 52% 88%, rgba(37, 99, 235, 0.12) 0%, transparent 48%),
-    linear-gradient(155deg, #f8fbff 0%, #ebf3ff 52%, #f4f8ff 100%);
+    radial-gradient(circle at 10% 8%, rgba(0, 94, 255, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 90% 12%, rgba(14, 165, 233, 0.09) 0%, transparent 38%),
+    radial-gradient(circle at 50% 92%, rgba(37, 99, 235, 0.06) 0%, transparent 48%),
+    linear-gradient(160deg, #f8fafd 0%, #f1f5fb 52%, #f7f9fc 100%);
 }
 
 html.dark .kb-mesh-bg {
   background:
-    radial-gradient(circle at 14% 12%, rgba(29, 78, 216, 0.28) 0%, transparent 44%),
-    radial-gradient(circle at 85% 18%, rgba(14, 165, 233, 0.22) 0%, transparent 40%),
-    radial-gradient(circle at 50% 90%, rgba(30, 64, 175, 0.25) 0%, transparent 48%),
-    linear-gradient(155deg, #020611 0%, #050d21 55%, #020817 100%);
+    radial-gradient(circle at 14% 10%, rgba(29, 78, 216, 0.22) 0%, transparent 44%),
+    radial-gradient(circle at 86% 16%, rgba(14, 165, 233, 0.16) 0%, transparent 40%),
+    radial-gradient(circle at 50% 92%, rgba(30, 64, 175, 0.18) 0%, transparent 48%),
+    linear-gradient(160deg, #030712 0%, #070e1f 55%, #040916 100%);
 }
 
 html.noir .kb-mesh-bg {
   background:
-    radial-gradient(circle at 16% 10%, rgba(255, 255, 255, 0.08) 0%, transparent 42%),
-    radial-gradient(circle at 84% 18%, rgba(161, 161, 170, 0.10) 0%, transparent 40%),
-    radial-gradient(circle at 50% 88%, rgba(63, 63, 70, 0.22) 0%, transparent 50%),
-    linear-gradient(155deg, #050507 0%, #121215 55%, #09090b 100%);
+    radial-gradient(circle at 16% 10%, rgba(255, 255, 255, 0.06) 0%, transparent 42%),
+    radial-gradient(circle at 84% 18%, rgba(161, 161, 170, 0.07) 0%, transparent 40%),
+    radial-gradient(circle at 50% 88%, rgba(63, 63, 70, 0.18) 0%, transparent 50%),
+    linear-gradient(160deg, #060608 0%, #0f0f12 55%, #09090b 100%);
 }
 
-/* Finora-style subtle iridescent hero zone */
+/* Trending Fintech Hero Surface */
 .kb-hero-surface {
-  background: linear-gradient(145deg, #0f52ba 0%, #1e6fd9 45%, #3b82f6 100%);
+  background:
+    radial-gradient(circle at 85% 15%, rgba(96, 165, 250, 0.35) 0%, transparent 45%),
+    radial-gradient(circle at 15% 85%, rgba(14, 165, 233, 0.28) 0%, transparent 45%),
+    linear-gradient(135deg, #0b3b8c 0%, #0f56c9 48%, #1d70eb 100%);
 }
 
 html.dark .kb-hero-surface {
-  background: linear-gradient(145deg, #09204d 0%, #13418f 48%, #1d4ed8 100%);
+  background:
+    radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 15% 85%, rgba(37, 99, 235, 0.24) 0%, transparent 45%),
+    linear-gradient(135deg, #071739 0%, #0d2b6b 50%, #1644a3 100%);
 }
 
 html.noir .kb-hero-surface {
-  background: linear-gradient(145deg, #18181b 0%, #27272a 50%, #3f3f46 100%);
+  background:
+    radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.10) 0%, transparent 42%),
+    radial-gradient(circle at 15% 85%, rgba(161, 161, 170, 0.10) 0%, transparent 42%),
+    linear-gradient(135deg, #121215 0%, #1e1e23 50%, #27272d 100%);
 }
 
 .kb-btn-primary {

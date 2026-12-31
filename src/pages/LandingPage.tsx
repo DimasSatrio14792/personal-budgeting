@@ -374,13 +374,21 @@ export function LandingPage({
 
                 {/* Total Balance */}
                 <div className="relative z-10 flex items-end justify-between gap-2">
-                  <div>
+                  <div className="space-y-1.5">
                     <p className="text-xs text-white/80 inline-flex items-center gap-1.5">
                       Total Saldo <Eye className="w-3.5 h-3.5 opacity-80" />
                     </p>
-                    <p className="font-num text-2xl sm:text-4xl font-bold tracking-tight mt-0.5 whitespace-nowrap">
+                    <p className="font-num text-2xl sm:text-4xl font-extrabold tracking-tight mt-0.5 whitespace-nowrap">
                       {formatIDR(totalCombinedPreview)}
                     </p>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="px-2 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/30 text-[10px] font-semibold text-emerald-100">
+                        +Rp 12,5 jt masuk
+                      </span>
+                      <span className="px-2 py-0.5 rounded-full bg-rose-400/20 border border-rose-300/30 text-[10px] font-semibold text-rose-100">
+                        -Rp 4,2 jt keluar
+                      </span>
+                    </div>
                   </div>
                   <span className="px-2.5 py-1 rounded-full bg-white/18 text-[10px] sm:text-[11px] font-semibold whitespace-nowrap shrink-0">
                     3 Kartu · Saham

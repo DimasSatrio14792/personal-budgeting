@@ -218,10 +218,10 @@ export function AppShell({
 
       {/* Symmetrical Mobile Bottom Navigation Dock: Beranda | Riwayat | Target | + | Motor | Mobil | Akun */}
       <nav
-        className={`lg:hidden fixed bottom-2.5 left-2 right-2 z-40 rounded-3xl px-1 py-2 grid grid-cols-7 items-center shadow-xl border ${
+        className={`lg:hidden fixed bottom-2.5 left-2.5 right-2.5 z-40 rounded-[26px] px-1.5 py-2 grid grid-cols-7 items-center shadow-2xl border backdrop-blur-2xl ${
           isNoir
-            ? 'bg-zinc-950/92 backdrop-blur-xl text-zinc-100 border-white/15'
-            : 'bg-gradient-to-r from-[#004A98] via-[#0060AF] to-[#0077D4] dark:from-[#071635] dark:to-[#0F316E] text-white border-white/20'
+            ? 'bg-zinc-950/92 text-zinc-100 border-white/15'
+            : 'bg-[#092B68]/92 dark:bg-[#071635]/92 text-white border-white/20'
         }`}
       >
         {[
